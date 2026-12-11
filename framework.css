@@ -548,6 +548,109 @@
   .alert--danger {
     --alert-color: var(--color-danger);
   }
+
+  .navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .navbar li {
+    margin: 0;
+  }
+
+  .navbar a {
+    display: inline-block;
+    padding: var(--space-xs) 0;
+  }
+
+  .accordion {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .accordion + .accordion {
+    margin-top: var(--space-xs);
+  }
+
+  .accordion summary {
+    padding: var(--space-md) var(--space-lg);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+
+  .accordion summary:focus-visible {
+    border-radius: var(--radius-md);
+    outline: var(--border-width-heavy) solid var(--color-focus);
+    outline-offset: var(--space-2xs);
+  }
+
+  .accordion > p {
+    margin: 0;
+    padding: 0 var(--space-lg) var(--space-md);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-sm);
+    border: var(--border-width) solid var(--color-border);
+    text-align: left;
+  }
+
+  .table th {
+    background: var(--color-accent-subtle);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  legend {
+    padding-inline: var(--space-xs);
+    font-weight: var(--weight-bold);
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--space-sm);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font: inherit;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: var(--border-width-heavy) solid var(--color-focus);
+    outline-offset: var(--space-2xs);
+  }
 }
 
 @layer utilities {

@@ -6,7 +6,7 @@
   <title>Fixit Repair Café</title>
 
   <!-- 1. Link YOUR framework here -->
-  <link rel="stylesheet" href="your-framework.css">
+  <link rel="stylesheet" href="framework.css">
 
   <!-- 2. The newsletter company's widget. Don't edit this file. -->
   <link rel="stylesheet" href="vendor/mailblast-widget.css">
@@ -18,10 +18,9 @@
 
   <header>
     <p><a href="#">Fixit Repair Café</a></p>
-    <nav aria-label="Main">
+    <nav class="navbar" aria-label="Main">
       <ul>
 
-        <token>File pre-historical </token>
         <li><a href="#" aria-current="page">Home</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#volunteer">Volunteer</a></li>
@@ -35,39 +34,45 @@
     <section>
       <h1>Don't throw it out. Fix it.</h1>
       <p>Bring your broken things to a Fixit Repair Café. Volunteer fixers help you repair lamps, toasters, clothes, bikes, and more, <strong>for free</strong>. Last year our community kept over two tons of stuff out of the landfill.</p>
-      <p>
-        <a href="#events">Book a repair</a>
-        <a href="#volunteer">Become a fixer</a>
+      <p class="flex mt-lg">
+        <a class="btn" href="#events">Book a repair</a>
+        <a class="btn btn--secondary" href="#volunteer">Become a fixer</a>
       </p>
     </section>
 
-    <p><strong>Location change:</strong> The January 9 café has moved to the <em>Main Library</em>, Room B. Same time, same coffee.</p>
+    <p class="alert alert--warning"><strong class="alert__title">Location change:</strong> The January 9 café has moved to the <em>Main Library</em>, Room B. Same time, same coffee.</p>
 
     <section id="events">
       <h2>Upcoming events</h2>
 
-      <article>
-        <img src="images/lamps.svg" alt="" width="600" height="400">
-        <h3>Lamp &amp; Electronics Night</h3>
-        <p>Tue, Jan 12 · 6–8 PM · Main Library</p>
-        <p>Flickering lamps, dead radios, chargers that only work at an angle.</p>
-        <a href="#">Book a spot</a>
+      <article class="card">
+        <img class="card__image" src="images/lamps.svg" alt="" width="600" height="400">
+        <div class="card__header"><h3>Lamp &amp; Electronics Night</h3></div>
+        <div class="card__body">
+          <p>Tue, Jan 12 · 6–8 PM · Main Library</p>
+          <p>Flickering lamps, dead radios, chargers that only work at an angle.</p>
+        </div>
+        <div class="card__footer"><a class="btn btn--small" href="#">Book a spot</a></div>
       </article>
 
-      <article>
-        <img src="images/sewing.svg" alt="" width="600" height="400">
-        <h3>Mending Circle</h3>
-        <p>Sat, Jan 16 · 10 AM–1 PM · Westside Community Center</p>
-        <p>Holes, hems, zippers, and buttons. Bring thread if you have it.</p>
-        <a href="#">Book a spot</a>
+      <article class="card">
+        <img class="card__image" src="images/sewing.svg" alt="" width="600" height="400">
+        <div class="card__header"><h3>Mending Circle</h3></div>
+        <div class="card__body">
+          <p>Sat, Jan 16 · 10 AM–1 PM · Westside Community Center</p>
+          <p>Holes, hems, zippers, and buttons. Bring thread if you have it.</p>
+        </div>
+        <div class="card__footer"><a class="btn btn--small" href="#">Book a spot</a></div>
       </article>
 
-      <article>
-        <img src="images/bikes.svg" alt="" width="600" height="400">
-        <h3>Bike Tune-Up Day</h3>
-        <p>Sun, Jan 24 · 9 AM–12 PM · Fixit Garage</p>
-        <p>Brakes, gears, flats, and chains. Sold out: join the waitlist at the door.</p>
-        <button type="button" disabled>Sold out</button>
+      <article class="card card--sold-out">
+        <img class="card__image" src="images/bikes.svg" alt="" width="600" height="400">
+        <div class="card__header"><h3>Bike Tune-Up Day</h3></div>
+        <div class="card__body">
+          <p><strong>Sold out:</strong> Sun, Jan 24 · 9 AM–12 PM · Fixit Garage</p>
+          <p>Brakes, gears, flats, and chains. Join the waitlist at the door.</p>
+        </div>
+        <div class="card__footer"><button class="btn" type="button" disabled aria-label="Bike Tune-Up Day is sold out">Sold out</button></div>
       </article>
     </section>
 
@@ -87,7 +92,8 @@
 
     <section>
       <h2>What we fix</h2>
-      <table>
+      <div class="table-scroll" tabindex="0" aria-label="Scrollable repair information table">
+      <table class="table">
         <caption>Common repairs and what to bring</caption>
         <thead>
           <tr>
@@ -119,27 +125,28 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <blockquote>
       <p>I almost bought a new vacuum. Twenty minutes and a five-dollar belt later, it works better than ever.</p>
-      <footer>— Priya, Westside</footer>
+      <footer class="text-muted">— Priya, Westside</footer>
     </blockquote>
 
     <section id="faq">
       <h2>Questions</h2>
 
-      <details>
+      <details class="accordion">
         <summary>Does it cost anything?</summary>
         <p>No. Repairs are free. If you need a new part, you pay for the part. Donations keep the café running.</p>
       </details>
 
-      <details>
+      <details class="accordion">
         <summary>What if it can't be fixed?</summary>
         <p>We'll tell you why, and help you recycle it properly.</p>
       </details>
 
-      <details>
+      <details class="accordion">
         <summary>Can I bring more than one thing?</summary>
         <p>Yes, but book a spot for each one, so everyone gets a turn.</p>
       </details>
@@ -185,7 +192,7 @@
         <input id="tools" name="tools" type="checkbox">
         <label for="tools">I have my own tools</label>
 
-        <button type="submit">Sign me up</button>
+        <button class="btn" type="submit">Sign me up</button>
       </form>
     </section>
 

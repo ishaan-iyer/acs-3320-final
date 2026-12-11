@@ -1,4 +1,119 @@
-/* ==========================================================
-   site.css: Fixit's page-specific CSS.
-   Part 3 goes here. Don't edit your framework file for Part 3.
-   ========================================================== */
+@layer overrides {
+  :root {
+    --accent-500: oklch(0.68 0.16 50);
+    --accent-600: oklch(0.50 0.16 50);
+    --accent-700: oklch(0.42 0.15 50);
+    --accent-soft: oklch(0.92 0.055 50);
+    --color-accent: var(--accent-600);
+    --color-on-accent: oklch(99% 0.006 50);
+    --color-focus: var(--accent-500);
+  }
+
+  body {
+    padding-inline: clamp(var(--space-md), 4vw, var(--space-xl));
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  header > p {
+    margin: 0;
+  }
+
+  main > section:first-child {
+    padding: var(--space-2xl) var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--neutral-900);
+    color: var(--neutral-50);
+  }
+
+  main > section:first-child h1,
+  main > section:first-child p {
+    color: var(--neutral-50);
+  }
+
+  main > section:first-child .btn {
+    --btn-fg: var(--neutral-900);
+  }
+
+  main > section:first-child .btn--secondary {
+    --btn-fg: var(--neutral-50);
+  }
+
+  #events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  #events > h2 {
+    grid-column: 1 / -1;
+  }
+
+  .card--sold-out {
+    border-width: var(--border-width-heavy);
+  }
+
+  .card--sold-out .card__image {
+    filter: grayscale(1);
+  }
+
+  .mb-widget {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  .mb-title,
+  .mb-text,
+  .mb-label {
+    color: var(--color-fg);
+  }
+
+  .mb-input {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    font: inherit;
+  }
+
+  .mb-input:focus-visible {
+    outline: var(--border-width-heavy) solid var(--color-focus);
+    outline-offset: var(--space-2xs);
+  }
+
+  .mb-button {
+    border: var(--border-width) solid var(--accent-600);
+    border-radius: var(--radius-md);
+    background: var(--accent-600);
+    color: var(--neutral-50);
+    font: inherit;
+  }
+
+  .mb-button:focus-visible {
+    outline: var(--border-width-heavy) solid var(--color-focus);
+    outline-offset: var(--space-2xs);
+  }
+
+  @media (min-width: 48rem) {
+    #events {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    header {
+      flex-wrap: nowrap;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
