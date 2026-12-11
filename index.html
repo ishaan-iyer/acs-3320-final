@@ -17,7 +17,7 @@
 <body>
 
   <header>
-    <p><a href="#">Fixit Repair Café</a></p>
+    <p><a class="site-brand" href="#">Fixit Repair Café</a></p>
     <nav class="navbar" aria-label="Main">
       <ul>
 
@@ -176,21 +176,29 @@
           </select>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="choice-group">
           <legend>When can you help?</legend>
-          <input id="weekday" name="when" type="radio" value="weekday">
-          <label for="weekday">Weekday evenings</label>
-          <input id="weekend" name="when" type="radio" value="weekend">
-          <label for="weekend">Weekend mornings</label>
-          <input id="either" name="when" type="radio" value="either" checked>
-          <label for="either">Either</label>
+          <div class="form-check">
+            <input id="weekday" name="when" type="radio" value="weekday">
+            <label for="weekday">Weekday evenings</label>
+          </div>
+          <div class="form-check">
+            <input id="weekend" name="when" type="radio" value="weekend">
+            <label for="weekend">Weekend mornings</label>
+          </div>
+          <div class="form-check">
+            <input id="either" name="when" type="radio" value="either" checked>
+            <label for="either">Either</label>
+          </div>
         </fieldset>
 
         <label for="notes">Anything else?</label>
         <textarea id="notes" name="notes" rows="4"></textarea>
 
-        <input id="tools" name="tools" type="checkbox">
-        <label for="tools">I have my own tools</label>
+        <div class="form-check">
+          <input id="tools" name="tools" type="checkbox">
+          <label for="tools">I have my own tools</label>
+        </div>
 
         <button class="btn" type="submit">Sign me up</button>
       </form>

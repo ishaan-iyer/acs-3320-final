@@ -6,7 +6,7 @@
     --accent-soft: oklch(0.92 0.055 50);
     --color-accent: var(--accent-600);
     --color-on-accent: oklch(99% 0.006 50);
-    --color-focus: var(--accent-500);
+    --color-focus: var(--accent-700);
   }
 
   body {
@@ -24,24 +24,41 @@
     margin: 0;
   }
 
+  .site-brand {
+    color: var(--color-fg);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  .site-brand:hover {
+    color: var(--color-accent);
+  }
+
   main > section:first-child {
     padding: var(--space-2xl) var(--space-lg);
     border-radius: var(--radius-lg);
-    background: var(--neutral-900);
-    color: var(--neutral-50);
+    background: oklch(20% 0.022 250);
+    color: oklch(98% 0.006 50);
   }
 
   main > section:first-child h1,
   main > section:first-child p {
-    color: var(--neutral-50);
+    color: oklch(98% 0.006 50);
   }
 
   main > section:first-child .btn {
-    --btn-fg: var(--neutral-900);
+    --btn-fg: oklch(20% 0.022 250);
   }
 
   main > section:first-child .btn--secondary {
-    --btn-fg: var(--neutral-50);
+    --btn-fg: oklch(98% 0.006 50);
+    --btn-border: oklch(0.78 0.12 50);
+    --color-focus: oklch(0.78 0.12 50);
+  }
+
+  main > section:first-child .btn--secondary:hover {
+    --btn-bg: oklch(0.32 0.07 50);
   }
 
   #events {
@@ -62,7 +79,25 @@
     filter: grayscale(1);
   }
 
-  .mb-widget {
+  @media (min-width: 48rem) {
+    #events {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    header {
+      flex-wrap: nowrap;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
+
+.mb-widget {
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-surface);
@@ -91,7 +126,7 @@
     border: var(--border-width) solid var(--accent-600);
     border-radius: var(--radius-md);
     background: var(--accent-600);
-    color: var(--neutral-50);
+    color: oklch(98% 0.006 50);
     font: inherit;
   }
 
@@ -99,21 +134,3 @@
     outline: var(--border-width-heavy) solid var(--color-focus);
     outline-offset: var(--space-2xs);
   }
-
-  @media (min-width: 48rem) {
-    #events {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    header {
-      flex-wrap: nowrap;
-    }
-  }
-
-  @media (max-width: 47.99rem) {
-    header {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-  }
-}
